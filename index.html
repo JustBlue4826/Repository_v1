@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111418">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner" hidden></div>
+  <header>
+    <h1>Monitor</h1>
+    <span>this device: <code id="device"></code></span>
+  </header>
+
+  <section>
+    <h2>Now</h2>
+    <p id="now">—</p>
+  </section>
+
+  <section>
+    <h2>Camera <small>(no AI, stays on this device)</small></h2>
+    <canvas id="preview" width="32" height="24"></canvas>
+    <p id="camNumbers">camera off</p>
+    <button id="camToggle">Turn camera on</button>
+    <button id="camCalibrate" title="Step out of view first, then press">Save empty seat</button>
+  </section>
+
+  <section class="lists">
+    <div>
+      <h2>Should</h2>
+      <textarea id="should" rows="5" placeholder="one per line"></textarea>
+    </div>
+    <div>
+      <h2>Shouldn't</h2>
+      <textarea id="shouldnt" rows="5" placeholder="one per line"></textarea>
+    </div>
+    <button id="saveLists">Save lists</button>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <label><input type="checkbox" id="onlyMine"> only this device</label>
+    <ol id="timeline"></ol>
+  </section>
+
+  <details>
+    <summary>Sync between devices</summary>
+    <label>GitHub token (gist permission) <input id="token" type="password" autocomplete="off"></label>
+    <label>Gist ID (leave empty on the first device) <input id="gistId"></label>
+    <button id="saveSync">Save &amp; sync</button>
+    <button id="syncNow">Sync now</button>
+    <p>status: <span id="syncStatus">off</span></p>
+  </details>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
